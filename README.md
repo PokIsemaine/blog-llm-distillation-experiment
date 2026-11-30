@@ -15,8 +15,8 @@ The main task is Countdown. The repository is built in three levels:
 
 | Level | What it establishes | Hardware |
 | --- | --- | --- |
-| smoke | data access, parser, checkpoint loading, one optimizer step per arm | 1 x 24 GB GPU |
-| Tier A | 0.5B student x 4B teacher factor matrix and pipeline comparisons | 1 x 24 GB GPU |
+| smoke | data access, parser, checkpoint loading, one optimizer step per arm | 1 x 24 GB GPU, target |
+| Tier A | 0.5B student x 4B teacher factor matrix and pipeline comparisons | 1 x 24 GB GPU, target |
 | Tier B | 1.5B student anchors to test whether directions survive model scale | 1 x 48 GB GPU |
 
 ## Current status

@@ -18,7 +18,8 @@ with `main` in a result record.
 - Python 3.12
 - CUDA 12.4 or newer
 - PyTorch 2.6 or newer
-- One 24 GB GPU for smoke and Tier A
+- One 24 GB GPU for smoke and Tier A; this is the planned target and has not
+  been validated with an end-to-end training run yet
 - One 48 GB GPU for Tier B, or a different explicitly recorded host
 
 The lockfile is `uv.lock`. The GPU driver and device name are recorded by
