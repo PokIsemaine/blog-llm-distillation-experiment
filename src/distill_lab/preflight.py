@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import platform
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 
 def gpu_info() -> dict[str, object]:
@@ -57,9 +59,27 @@ def check_dataset_files(repo_root: Path) -> list[dict[str, object]]:
                 "expected_bytes": entry["bytes"],
                 "actual_bytes": sibling.size,
                 "matches": sibling.size == entry["bytes"],
+                "expected_sha256": manifest["checksums"].get(entry["path"]),
             }
         )
     return results
+
+
+def verify_dataset_checksum(repo_root: Path, path: str) -> bool:
+    manifest = json.loads((repo_root / "data/manifest.json").read_text())
+    expected = manifest["checksums"].get(path)
+    if not expected:
+        raise RuntimeError(f"missing checksum for {path}")
+    url = (
+        f"https://huggingface.co/datasets/{manifest['dataset']}"
+        f"/resolve/{manifest['revision']}/{path}"
+    )
+    request = Request(url, headers={"User-Agent": "distill-lab/0.1"})
+    digest = hashlib.sha256()
+    with urlopen(request, timeout=60) as response:
+        while chunk := response.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest() == expected
 
 
 def main() -> None:

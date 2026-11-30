@@ -19,9 +19,9 @@
     }
   ],
   "checksums": {
-    "test/test-00000-of-00001.parquet": null,
-    "all/train-00000-of-00001.parquet": null,
-    "verified_Qwen3-4B-Instruct-2507/train-00000-of-00001.parquet": null
+    "test/test-00000-of-00001.parquet": "f66335dbe8059b2c3267cab92e2f35eba5d4748fb4e673bbd78e34a61b5a76e0",
+    "all/train-00000-of-00001.parquet": "5816562b2361b13da8836bbbb915b13ba8d4b9decf53cda3ee145ced11abc5a8",
+    "verified_Qwen3-4B-Instruct-2507/train-00000-of-00001.parquet": "4d93c2e831a208fd32f4575b9258b9bb4e7c4708fec5c51adf214882b9022dbf"
   },
-  "note": "Checksums are filled by scripts/pin_data.py after the first download."
+  "note": "Checksums computed from the pinned revision."
 }

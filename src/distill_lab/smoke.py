@@ -8,6 +8,7 @@ from pathlib import Path
 
 from distill_lab.data import DATASET, REVISION, build_split
 from distill_lab.parser import score_completion
+from distill_lab.preflight import verify_dataset_checksum
 
 
 def _dataset_check() -> dict[str, object]:
@@ -50,6 +51,11 @@ def main() -> None:
             "parser": "pass",
             "split_sizes": {name: len(values) for name, values in split.items()},
             "dataset_files": _dataset_check(),
+            "dataset_checksum": {
+                "test/test-00000-of-00001.parquet": verify_dataset_checksum(
+                    repo_root, "test/test-00000-of-00001.parquet"
+                )
+            },
         },
         "note": "No model was loaded. This manifest only records the skeleton smoke.",
     }
