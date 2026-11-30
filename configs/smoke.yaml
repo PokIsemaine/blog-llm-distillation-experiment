@@ -1,0 +1,34 @@
+name: smoke
+seed: 0
+
+data:
+  dataset: HuggingFaceTB/Countdown-Task-GOLD
+  revision: a858e1a9b61f8687b5ecd513566499dcdfea5c39
+  config: verified_Qwen3-4B-Instruct-2507
+  train_prompts: 32
+  dev_prompts: 16
+  test_prompts: 100
+
+models:
+  student: Qwen/Qwen2.5-0.5B-Instruct
+  teacher: Qwen/Qwen3-4B-Instruct-2507
+
+budget:
+  prompts_per_step: 4
+  completions_per_prompt: 4
+  max_completion_tokens: 256
+  optimizer_steps: 2
+
+arms:
+  - base
+  - sft
+  - offline_kd
+  - student_hard
+  - selected_opd
+  - full_opd
+  - replay_grpo
+
+success:
+  parser_tests: true
+  all_arms_start: true
+  manifest_written: true

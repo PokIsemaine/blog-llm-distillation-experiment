@@ -1,0 +1,31 @@
+[project]
+name = "distill-lab"
+version = "0.1.0"
+description = "Prefix-controlled SFT, RL, and on-policy distillation experiments"
+requires-python = ">=3.11"
+dependencies = [
+  "datasets>=4.7.0",
+  "huggingface-hub>=0.34.0",
+  "numpy>=1.26.0",
+  "pyarrow>=21.0.0",
+  "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+train = [
+  "accelerate>=1.12.0",
+  "peft>=0.18.0",
+  "torch>=2.6.0",
+  "transformers>=4.56.2",
+  "trl>=0.28.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"

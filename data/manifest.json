@@ -1,0 +1,27 @@
+{
+  "dataset": "HuggingFaceTB/Countdown-Task-GOLD",
+  "revision": "a858e1a9b61f8687b5ecd513566499dcdfea5c39",
+  "files": [
+    {
+      "config": "test",
+      "path": "test/test-00000-of-00001.parquet",
+      "bytes": 394711
+    },
+    {
+      "config": "all",
+      "path": "all/train-00000-of-00001.parquet",
+      "bytes": 3246357
+    },
+    {
+      "config": "verified_Qwen3-4B-Instruct-2507",
+      "path": "verified_Qwen3-4B-Instruct-2507/train-00000-of-00001.parquet",
+      "bytes": 15701164
+    }
+  ],
+  "checksums": {
+    "test/test-00000-of-00001.parquet": null,
+    "all/train-00000-of-00001.parquet": null,
+    "verified_Qwen3-4B-Instruct-2507/train-00000-of-00001.parquet": null
+  },
+  "note": "Checksums are filled by scripts/pin_data.py after the first download."
+}

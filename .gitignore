@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/cache/
+results/raw/
+results/manifest.json
+*.safetensors
+*.bin
+*.pt
+*.log
